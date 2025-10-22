@@ -1,0 +1,94 @@
+{
+  "connector_name": "shopify",
+  "connector_type": "shopify",
+  "paused": false,
+  "sync_frequency": 360,
+  "daily_sync_time": "02:00",
+  "config": {
+    "shop": "your-store.myshopify.com",
+    "api_key": "YOUR_SHOPIFY_API_KEY",
+    "api_password": "YOUR_SHOPIFY_API_PASSWORD"
+  },
+  "destination": {
+    "type": "bigquery",
+    "project_id": "your-gcp-project",
+    "dataset_id": "support_intelligence",
+    "credentials": "YOUR_GCP_SERVICE_ACCOUNT_JSON"
+  },
+  "tables": [
+    {
+      "table": "products",
+      "enabled": true,
+      "columns": [
+        "id",
+        "title",
+        "handle",
+        "description",
+        "vendor",
+        "product_type",
+        "created_at",
+        "updated_at",
+        "published_at",
+        "tags",
+        "status"
+      ]
+    },
+    {
+      "table": "orders",
+      "enabled": true,
+      "columns": [
+        "id",
+        "email",
+        "customer_id",
+        "order_number",
+        "created_at",
+        "updated_at",
+        "closed_at",
+        "cancelled_at",
+        "financial_status",
+        "fulfillment_status",
+        "total_price",
+        "currency"
+      ]
+    },
+    {
+      "table": "customers",
+      "enabled": true,
+      "columns": [
+        "id",
+        "email",
+        "first_name",
+        "last_name",
+        "phone",
+        "created_at",
+        "updated_at",
+        "total_spent",
+        "orders_count",
+        "state",
+        "tags"
+      ]
+    },
+    {
+      "table": "transactions",
+      "enabled": true,
+      "columns": [
+        "id",
+        "order_id",
+        "amount",
+        "kind",
+        "gateway",
+        "status",
+        "message",
+        "created_at",
+        "updated_at",
+        "test",
+        "authorization",
+        "currency"
+      ]
+    }
+  ],
+  "transformation": {
+    "enabled": true,
+    "script": "-- Shopify to Support Intelligence Schema Transformation\nSELECT\n  CAST(id AS STRING) as customer_id,\n  CONCAT(first_name, ' ', last_name) as customer_name,\n  email,\n  phone,\n  created_at,\n  updated_at\nFROM shopify_customers"
+  }
+}

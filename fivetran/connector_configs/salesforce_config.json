@@ -1,0 +1,96 @@
+{
+  "connector_name": "salesforce",
+  "connector_type": "salesforce",
+  "paused": false,
+  "sync_frequency": 240,
+  "daily_sync_time": "01:00",
+  "config": {
+    "instance_url": "https://your-instance.salesforce.com",
+    "client_id": "YOUR_SALESFORCE_CLIENT_ID",
+    "client_secret": "YOUR_SALESFORCE_CLIENT_SECRET",
+    "username": "your-salesforce-user@example.com",
+    "password": "YOUR_SALESFORCE_PASSWORD",
+    "security_token": "YOUR_SALESFORCE_SECURITY_TOKEN"
+  },
+  "destination": {
+    "type": "bigquery",
+    "project_id": "your-gcp-project",
+    "dataset_id": "support_intelligence",
+    "credentials": "YOUR_GCP_SERVICE_ACCOUNT_JSON"
+  },
+  "tables": [
+    {
+      "table": "Account",
+      "enabled": true,
+      "columns": [
+        "Id",
+        "Name",
+        "BillingStreet",
+        "BillingCity",
+        "BillingState",
+        "BillingPostalCode",
+        "Phone",
+        "Website",
+        "Industry",
+        "NumberOfEmployees",
+        "CreatedDate",
+        "LastModifiedDate"
+      ]
+    },
+    {
+      "table": "Contact",
+      "enabled": true,
+      "columns": [
+        "Id",
+        "FirstName",
+        "LastName",
+        "Email",
+        "Phone",
+        "MobilePhone",
+        "AccountId",
+        "Title",
+        "Department",
+        "CreatedDate",
+        "LastModifiedDate"
+      ]
+    },
+    {
+      "table": "Case",
+      "enabled": true,
+      "columns": [
+        "Id",
+        "CaseNumber",
+        "ContactId",
+        "AccountId",
+        "Subject",
+        "Description",
+        "Status",
+        "Priority",
+        "Type",
+        "Reason",
+        "CreatedDate",
+        "ClosedDate",
+        "LastModifiedDate"
+      ]
+    },
+    {
+      "table": "Opportunity",
+      "enabled": true,
+      "columns": [
+        "Id",
+        "Name",
+        "AccountId",
+        "Amount",
+        "StageName",
+        "Probability",
+        "CloseDate",
+        "CreatedDate",
+        "LastModifiedDate"
+      ]
+    }
+  ],
+  "transformation": {
+    "enabled": true,
+    "script": "-- Salesforce to Support Intelligence Schema Transformation\nSELECT\n  CAST(Id AS STRING) as customer_id,\n  CONCAT(FirstName, ' ', LastName) as customer_name,\n  Email as email,\n  Phone as phone,\n  CreatedDate as created_at,\n  LastModifiedDate as updated_at\nFROM salesforce_contact"
+  }
+}

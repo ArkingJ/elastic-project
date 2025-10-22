@@ -1,0 +1,87 @@
+{
+  "connector_name": "hubspot",
+  "connector_type": "hubspot",
+  "paused": false,
+  "sync_frequency": 120,
+  "daily_sync_time": "00:30",
+  "config": {
+    "api_key": "YOUR_HUBSPOT_API_KEY",
+    "account_id": "YOUR_HUBSPOT_ACCOUNT_ID"
+  },
+  "destination": {
+    "type": "bigquery",
+    "project_id": "your-gcp-project",
+    "dataset_id": "support_intelligence",
+    "credentials": "YOUR_GCP_SERVICE_ACCOUNT_JSON"
+  },
+  "tables": [
+    {
+      "table": "contacts",
+      "enabled": true,
+      "columns": [
+        "id",
+        "firstname",
+        "lastname",
+        "email",
+        "phone",
+        "lifecyclestage",
+        "hs_lead_status",
+        "createdate",
+        "lastmodifieddate",
+        "notes_last_updated",
+        "hs_analytics_num_visits"
+      ]
+    },
+    {
+      "table": "companies",
+      "enabled": true,
+      "columns": [
+        "id",
+        "name",
+        "industry",
+        "numberofemployees",
+        "phone",
+        "website",
+        "city",
+        "state",
+        "country",
+        "createdate",
+        "lastmodifieddate"
+      ]
+    },
+    {
+      "table": "deals",
+      "enabled": true,
+      "columns": [
+        "id",
+        "dealname",
+        "dealstage",
+        "dealtype",
+        "amount",
+        "closedate",
+        "createdate",
+        "lastmodifieddate",
+        "hubspot_owner_id"
+      ]
+    },
+    {
+      "table": "tickets",
+      "enabled": true,
+      "columns": [
+        "id",
+        "subject",
+        "content",
+        "hs_ticket_priority",
+        "hs_ticket_status",
+        "hs_ticket_category",
+        "createdate",
+        "lastmodifieddate",
+        "hubspot_owner_id"
+      ]
+    }
+  ],
+  "transformation": {
+    "enabled": true,
+    "script": "-- HubSpot to Support Intelligence Schema Transformation\nSELECT\n  CAST(id AS STRING) as customer_id,\n  CONCAT(firstname, ' ', lastname) as customer_name,\n  email,\n  phone,\n  createdate as created_at,\n  lastmodifieddate as updated_at\nFROM hubspot_contacts"
+  }
+}

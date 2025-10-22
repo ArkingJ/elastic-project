@@ -1,0 +1,125 @@
+{
+  "settings": {
+    "number_of_shards": 3,
+    "number_of_replicas": 1,
+    "analysis": {
+      "analyzer": {
+        "semantic_analyzer": {
+          "type": "standard",
+          "stopwords": "_english_"
+        },
+        "keyword_analyzer": {
+          "type": "keyword"
+        }
+      },
+      "tokenizer": {
+        "standard": {
+          "type": "standard"
+        }
+      }
+    }
+  },
+  "mappings": {
+    "properties": {
+      "customer_id": {
+        "type": "keyword"
+      },
+      "customer_name": {
+        "type": "text",
+        "analyzer": "semantic_analyzer",
+        "fields": {
+          "keyword": {
+            "type": "keyword"
+          }
+        }
+      },
+      "email": {
+        "type": "keyword"
+      },
+      "phone": {
+        "type": "keyword"
+      },
+      "order_id": {
+        "type": "keyword"
+      },
+      "order_date": {
+        "type": "date"
+      },
+      "order_details": {
+        "type": "text",
+        "analyzer": "semantic_analyzer"
+      },
+      "order_status": {
+        "type": "keyword"
+      },
+      "product_id": {
+        "type": "keyword"
+      },
+      "product_name": {
+        "type": "text",
+        "analyzer": "semantic_analyzer",
+        "fields": {
+          "keyword": {
+            "type": "keyword"
+          }
+        }
+      },
+      "product_info": {
+        "type": "text",
+        "analyzer": "semantic_analyzer"
+      },
+      "product_category": {
+        "type": "keyword"
+      },
+      "interaction_id": {
+        "type": "keyword"
+      },
+      "interaction_type": {
+        "type": "keyword"
+      },
+      "interaction_history": {
+        "type": "text",
+        "analyzer": "semantic_analyzer"
+      },
+      "interaction_date": {
+        "type": "date"
+      },
+      "sentiment": {
+        "type": "keyword"
+      },
+      "ticket_id": {
+        "type": "keyword"
+      },
+      "ticket_status": {
+        "type": "keyword"
+      },
+      "ticket_priority": {
+        "type": "keyword"
+      },
+      "ticket_created_at": {
+        "type": "date"
+      },
+      "ticket_resolved_at": {
+        "type": "date"
+      },
+      "agent_id": {
+        "type": "keyword"
+      },
+      "resolution_time_minutes": {
+        "type": "integer"
+      },
+      "satisfaction_score": {
+        "type": "float"
+      },
+      "tags": {
+        "type": "keyword"
+      },
+      "created_at": {
+        "type": "date"
+      },
+      "updated_at": {
+        "type": "date"
+      }
+    }
+  }
+}
